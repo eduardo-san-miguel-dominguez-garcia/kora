@@ -185,3 +185,7 @@ Gemma, en cambio, soporta unas 10 personas a la vez en esta computadora:
 | 20 | 6 de 20 | 30.1 s | 30.2 s | 30.2 s |
 
 LM Studio atiende las preguntas de una en una, y las demás esperan. Con 20, las que no alcanzaron turno se cancelaron a los 30 segundos con un aviso para intentarlo otra vez. Esta segunda medida es informativa: no aprueba ni reprueba.
+
+## Licencia
+
+[MIT](LICENSE).
