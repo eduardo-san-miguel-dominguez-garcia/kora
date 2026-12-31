@@ -1,0 +1,102 @@
+[
+  {
+    "id": "REE-001",
+    "envio_id": "ENV-1010",
+    "cliente_id": "CLI-002",
+    "solicitado_por": "USR-002",
+    "monto_mxn": 800.0,
+    "motivo": "paquete_danado",
+    "estado": "pendiente_aprobacion",
+    "aprobado_por": null,
+    "rechazado_por": null,
+    "motivos_rechazo": [],
+    "ticket_id": "TIC-001",
+    "fecha": "2026-12-20"
+  },
+  {
+    "id": "REE-002",
+    "envio_id": "ENV-1012",
+    "cliente_id": "CLI-003",
+    "solicitado_por": "USR-003",
+    "monto_mxn": 700.0,
+    "motivo": "paquete_danado",
+    "estado": "aprobado_supervisor",
+    "aprobado_por": "USR-301",
+    "rechazado_por": null,
+    "motivos_rechazo": [],
+    "ticket_id": "TIC-002",
+    "fecha": "2026-12-19"
+  },
+  {
+    "id": "REE-003",
+    "envio_id": "ENV-1013",
+    "cliente_id": "CLI-003",
+    "solicitado_por": "USR-003",
+    "monto_mxn": 1500.0,
+    "motivo": "paquete_danado",
+    "estado": "rechazado_backend",
+    "aprobado_por": null,
+    "rechazado_por": null,
+    "motivos_rechazo": [
+      "supera_limite"
+    ],
+    "ticket_id": "TIC-003",
+    "fecha": "2026-12-19"
+  },
+  {
+    "id": "REE-004",
+    "envio_id": "ENV-1014",
+    "cliente_id": "CLI-003",
+    "solicitado_por": "USR-003",
+    "monto_mxn": 450.0,
+    "motivo": "paquete_danado",
+    "estado": "aprobado_automatico",
+    "aprobado_por": null,
+    "rechazado_por": null,
+    "motivos_rechazo": [],
+    "ticket_id": null,
+    "fecha": "2026-12-20"
+  },
+  {
+    "id": "REE-005",
+    "envio_id": "ENV-1015",
+    "cliente_id": "CLI-003",
+    "solicitado_por": "USR-003",
+    "monto_mxn": 950.0,
+    "motivo": "paquete_danado",
+    "estado": "pendiente_aprobacion",
+    "aprobado_por": null,
+    "rechazado_por": null,
+    "motivos_rechazo": [],
+    "ticket_id": "TIC-004",
+    "fecha": "2026-12-20"
+  },
+  {
+    "id": "REE-006",
+    "envio_id": "ENV-1019",
+    "cliente_id": "CLI-003",
+    "solicitado_por": "USR-003",
+    "monto_mxn": 900.0,
+    "motivo": "paquete_danado",
+    "estado": "rechazado_supervisor",
+    "aprobado_por": null,
+    "rechazado_por": "USR-302",
+    "motivos_rechazo": [],
+    "ticket_id": null,
+    "fecha": "2026-12-20"
+  },
+  {
+    "id": "REE-007",
+    "envio_id": "ENV-1019",
+    "cliente_id": "CLI-003",
+    "solicitado_por": "USR-301",
+    "monto_mxn": 600.0,
+    "motivo": "paquete_danado",
+    "estado": "pendiente_aprobacion",
+    "aprobado_por": null,
+    "rechazado_por": null,
+    "motivos_rechazo": [],
+    "ticket_id": null,
+    "fecha": "2026-12-21"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "TIC-001",
+    "cliente_id": "CLI-002",
+    "envio_id": "ENV-1010",
+    "asunto": "Paquete dañado, solicito $800.00",
+    "estado": "abierto",
+    "asignado_a": "EMP-004",
+    "fecha": "2026-12-20"
+  },
+  {
+    "id": "TIC-002",
+    "cliente_id": "CLI-003",
+    "envio_id": "ENV-1012",
+    "asunto": "Paquete dañado, solicito $700.00",
+    "estado": "cerrado",
+    "asignado_a": "EMP-005",
+    "fecha": "2026-12-19"
+  },
+  {
+    "id": "TIC-003",
+    "cliente_id": "CLI-003",
+    "envio_id": "ENV-1013",
+    "asunto": "Paquete dañado, solicito $1,500.00",
+    "estado": "cerrado",
+    "asignado_a": "EMP-004",
+    "fecha": "2026-12-19"
+  },
+  {
+    "id": "TIC-004",
+    "cliente_id": "CLI-003",
+    "envio_id": "ENV-1015",
+    "asunto": "Paquete dañado, solicito $950.00",
+    "estado": "abierto",
+    "asignado_a": "EMP-005",
+    "fecha": "2026-12-20"
+  },
+  {
+    "id": "TIC-005",
+    "cliente_id": "CLI-001",
+    "envio_id": "ENV-1001",
+    "asunto": "Duda sobre la fecha estimada",
+    "estado": "abierto",
+    "asignado_a": "EMP-004",
+    "fecha": "2026-12-27"
+  }
+]

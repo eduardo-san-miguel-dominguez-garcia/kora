@@ -1,0 +1,55 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "stream",
+  "envMode": "loose",
+  "noUpdateNotifier": true,
+  "remoteCache": {
+    "enabled": false
+  },
+  "globalDependencies": [
+    "tsconfig.base.json"
+  ],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "demo": {
+      "cache": false,
+      "persistent": true
+    },
+    "db:crear": {
+      "cache": false
+    },
+    "db:reiniciar": {
+      "cache": false
+    },
+    "docs:cargar": {
+      "cache": false
+    },
+    "docs:probar": {
+      "cache": false
+    },
+    "herramientas:probar": {
+      "cache": false
+    },
+    "agente:probar": {
+      "cache": false
+    },
+    "guardrails:probar": {
+      "cache": false
+    },
+    "carga:probar": {
+      "cache": false
+    },
+    "evals": {
+      "cache": false
+    },
+    "check": {
+      "dependsOn": [
+        "^check"
+      ],
+      "outputs": []
+    }
+  }
+}

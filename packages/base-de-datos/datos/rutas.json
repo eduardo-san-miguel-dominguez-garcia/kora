@@ -1,0 +1,102 @@
+[
+  {
+    "id": "RUT-01",
+    "repartidor_id": "EMP-006",
+    "fecha": "2026-12-29",
+    "estado": "en_curso",
+    "paradas": [
+      {
+        "orden": 1,
+        "envio_id": "ENV-1008"
+      }
+    ]
+  },
+  {
+    "id": "RUT-02",
+    "repartidor_id": "EMP-007",
+    "fecha": "2026-12-29",
+    "estado": "en_curso",
+    "paradas": [
+      {
+        "orden": 1,
+        "envio_id": "ENV-1016"
+      }
+    ]
+  },
+  {
+    "id": "RUT-03",
+    "repartidor_id": "EMP-006",
+    "fecha": "2026-12-18",
+    "estado": "terminada",
+    "paradas": [
+      {
+        "orden": 1,
+        "envio_id": "ENV-1002"
+      },
+      {
+        "orden": 2,
+        "envio_id": "ENV-1003"
+      },
+      {
+        "orden": 3,
+        "envio_id": "ENV-1004"
+      },
+      {
+        "orden": 4,
+        "envio_id": "ENV-1009"
+      },
+      {
+        "orden": 5,
+        "envio_id": "ENV-1012"
+      },
+      {
+        "orden": 6,
+        "envio_id": "ENV-1013"
+      },
+      {
+        "orden": 7,
+        "envio_id": "ENV-1017"
+      },
+      {
+        "orden": 8,
+        "envio_id": "ENV-1019"
+      }
+    ]
+  },
+  {
+    "id": "RUT-04",
+    "repartidor_id": "EMP-007",
+    "fecha": "2026-12-19",
+    "estado": "terminada",
+    "paradas": [
+      {
+        "orden": 1,
+        "envio_id": "ENV-1005"
+      },
+      {
+        "orden": 2,
+        "envio_id": "ENV-1006"
+      },
+      {
+        "orden": 3,
+        "envio_id": "ENV-1007"
+      },
+      {
+        "orden": 4,
+        "envio_id": "ENV-1010"
+      },
+      {
+        "orden": 5,
+        "envio_id": "ENV-1014"
+      },
+      {
+        "orden": 6,
+        "envio_id": "ENV-1015"
+      },
+      {
+        "orden": 7,
+        "envio_id": "ENV-1018"
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "@kora/comun",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./configuracion": "./configuracion.ts",
+    "./entorno": "./entorno.ts",
+    "./errores": "./errores.ts",
+    "./fechas": "./fechas.ts",
+    "./huella": "./huella.ts"
+  },
+  "scripts": {
+    "check": "tsc"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

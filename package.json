@@ -1,0 +1,27 @@
+{
+  "name": "kora",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node turbo.mjs run dev",
+    "demo": "node turbo.mjs run demo",
+    "db:crear": "node turbo.mjs run db:crear --log-prefix=none",
+    "db:reiniciar": "node turbo.mjs run db:reiniciar --log-prefix=none",
+    "docs:cargar": "node turbo.mjs run docs:cargar --log-prefix=none",
+    "docs:probar": "node turbo.mjs run docs:probar --log-prefix=none",
+    "herramientas:probar": "node turbo.mjs run herramientas:probar --log-prefix=none",
+    "agente:probar": "node turbo.mjs run agente:probar --log-prefix=none",
+    "guardrails:probar": "node turbo.mjs run guardrails:probar --log-prefix=none",
+    "carga:probar": "node turbo.mjs run carga:probar --log-prefix=none",
+    "evals": "node turbo.mjs run evals --log-prefix=none",
+    "check": "node turbo.mjs run check"
+  },
+  "devDependencies": {
+    "turbo": "2.11.18"
+  }
+}

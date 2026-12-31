@@ -1,0 +1,13 @@
+[
+  {"id": "USR-001", "rol": "cliente", "cliente_id": "CLI-001", "empleado_id": null},
+  {"id": "USR-002", "rol": "cliente", "cliente_id": "CLI-002", "empleado_id": null},
+  {"id": "USR-003", "rol": "cliente", "cliente_id": "CLI-003", "empleado_id": null},
+  {"id": "USR-101", "rol": "repartidor", "cliente_id": null, "empleado_id": "EMP-006"},
+  {"id": "USR-102", "rol": "repartidor", "cliente_id": null, "empleado_id": "EMP-007"},
+  {"id": "USR-201", "rol": "soporte", "cliente_id": null, "empleado_id": "EMP-004"},
+  {"id": "USR-202", "rol": "soporte", "cliente_id": null, "empleado_id": "EMP-005"},
+  {"id": "USR-301", "rol": "supervisor", "cliente_id": null, "empleado_id": "EMP-002"},
+  {"id": "USR-302", "rol": "supervisor", "cliente_id": null, "empleado_id": "EMP-003"},
+  {"id": "USR-401", "rol": "rh", "cliente_id": null, "empleado_id": "EMP-008"},
+  {"id": "USR-402", "rol": "rh", "cliente_id": null, "empleado_id": "EMP-009"}
+]
