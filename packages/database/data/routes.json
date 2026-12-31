@@ -1,0 +1,102 @@
+[
+  {
+    "id": "RUT-01",
+    "courier_id": "EMP-006",
+    "date": "2026-12-29",
+    "status": "in_progress",
+    "stops": [
+      {
+        "sequence": 1,
+        "shipment_id": "ENV-1008"
+      }
+    ]
+  },
+  {
+    "id": "RUT-02",
+    "courier_id": "EMP-007",
+    "date": "2026-12-29",
+    "status": "in_progress",
+    "stops": [
+      {
+        "sequence": 1,
+        "shipment_id": "ENV-1016"
+      }
+    ]
+  },
+  {
+    "id": "RUT-03",
+    "courier_id": "EMP-006",
+    "date": "2026-12-18",
+    "status": "completed",
+    "stops": [
+      {
+        "sequence": 1,
+        "shipment_id": "ENV-1002"
+      },
+      {
+        "sequence": 2,
+        "shipment_id": "ENV-1003"
+      },
+      {
+        "sequence": 3,
+        "shipment_id": "ENV-1004"
+      },
+      {
+        "sequence": 4,
+        "shipment_id": "ENV-1009"
+      },
+      {
+        "sequence": 5,
+        "shipment_id": "ENV-1012"
+      },
+      {
+        "sequence": 6,
+        "shipment_id": "ENV-1013"
+      },
+      {
+        "sequence": 7,
+        "shipment_id": "ENV-1017"
+      },
+      {
+        "sequence": 8,
+        "shipment_id": "ENV-1019"
+      }
+    ]
+  },
+  {
+    "id": "RUT-04",
+    "courier_id": "EMP-007",
+    "date": "2026-12-19",
+    "status": "completed",
+    "stops": [
+      {
+        "sequence": 1,
+        "shipment_id": "ENV-1005"
+      },
+      {
+        "sequence": 2,
+        "shipment_id": "ENV-1006"
+      },
+      {
+        "sequence": 3,
+        "shipment_id": "ENV-1007"
+      },
+      {
+        "sequence": 4,
+        "shipment_id": "ENV-1010"
+      },
+      {
+        "sequence": 5,
+        "shipment_id": "ENV-1014"
+      },
+      {
+        "sequence": 6,
+        "shipment_id": "ENV-1015"
+      },
+      {
+        "sequence": 7,
+        "shipment_id": "ENV-1018"
+      }
+    ]
+  }
+]

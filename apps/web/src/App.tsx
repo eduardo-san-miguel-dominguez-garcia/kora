@@ -1,127 +1,127 @@
 // La pantalla completa: quién escribe, su conversación y qué respuesta se ve en el panel.
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ErrorDeKora, mandarMensaje, type Correo, type Falla, type Respuesta } from "./api.ts";
-import { Chat } from "./componentes/Chat.tsx";
-import { Dialogo } from "./componentes/Dialogo.tsx";
-import { Encabezado } from "./componentes/Encabezado.tsx";
-import { Panel } from "./componentes/Panel.tsx";
-import { useConexion } from "./conexion.ts";
+import { KoraError, sendMessage, type Email, type Failure, type ChatResponse } from "./api.ts";
+import { Chat } from "./components/Chat.tsx";
+import { Dialog } from "./components/Dialog.tsx";
+import { Header } from "./components/Header.tsx";
+import { Panel } from "./components/Panel.tsx";
+import { useConnection } from "./connection.ts";
 
 // Un mensaje de la persona y lo que pasó con él. Sin respuesta ni falla, Kora sigue trabajando.
-export type Intercambio = { id: number; mensaje: string; correo: Correo | null; respuesta?: Respuesta; falla?: Falla };
+export type Exchange = { id: number; message: string; email: Email | null; response?: ChatResponse; failure?: Failure };
 
 // Con menos ancho que este, el panel no cabe junto al chat y se abre aparte.
-const PANTALLA_ANCHA = window.matchMedia("(min-width: 960px)");
-const usePantallaAncha = () =>
+const WIDE_SCREEN = window.matchMedia("(min-width: 960px)");
+const useWideScreen = () =>
   useSyncExternalStore(
-    (avisar) => {
-      PANTALLA_ANCHA.addEventListener("change", avisar);
-      return () => PANTALLA_ANCHA.removeEventListener("change", avisar);
+    (notify) => {
+      WIDE_SCREEN.addEventListener("change", notify);
+      return () => WIDE_SCREEN.removeEventListener("change", notify);
     },
-    () => PANTALLA_ANCHA.matches,
+    () => WIDE_SCREEN.matches,
   );
 
 export function App() {
-  const { estado, usuarios, permisos, revisarAhora } = useConexion();
-  const ancha = usePantallaAncha();
-  const [usuarioId, setUsuarioId] = useState("");
-  const [intercambios, setIntercambios] = useState<Intercambio[]>([]);
-  const [elegido, setElegido] = useState<number | null>(null);
-  const [panelAbierto, setPanelAbierto] = useState(PANTALLA_ANCHA.matches);
-  const [conversacionId, setConversacionId] = useState<string>();
+  const { status, users, permissions, checkNow } = useConnection();
+  const wide = useWideScreen();
+  const [userId, setUserId] = useState("");
+  const [exchanges, setExchanges] = useState<Exchange[]>([]);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [panelOpen, setPanelOpen] = useState(WIDE_SCREEN.matches);
+  const [conversationId, setConversationId] = useState<string>();
   // Cuenta las conversaciones: al cambiar, el chat empieza limpio.
-  const [conversacion, setConversacion] = useState(0);
-  const siguienteId = useRef(1);
+  const [conversation, setConversation] = useState(0);
+  const nextId = useRef(1);
 
-  const usuario = usuarios.find(({ id }) => id === usuarioId) ?? usuarios[0];
-  const permisosDelRol = usuario && permisos?.[usuario.rol];
-  const ocupada = intercambios.some(({ respuesta, falla }) => !respuesta && !falla);
-  const visible = intercambios.find(({ id }) => id === elegido) ?? intercambios.at(-1);
+  const user = users.find(({ id }) => id === userId) ?? users[0];
+  const rolePermissions = user && permissions?.[user.role];
+  const busy = exchanges.some(({ response, failure }) => !response && !failure);
+  const visible = exchanges.find(({ id }) => id === selected) ?? exchanges.at(-1);
 
   // En una pantalla angosta el panel taparía el chat, así que empieza cerrado.
-  useEffect(() => setPanelAbierto(ancha), [ancha]);
+  useEffect(() => setPanelOpen(wide), [wide]);
 
-  function empezarDeNuevo() {
-    setIntercambios([]);
-    setElegido(null);
-    setConversacionId(undefined);
-    setConversacion((anterior) => anterior + 1);
+  function restart() {
+    setExchanges([]);
+    setSelected(null);
+    setConversationId(undefined);
+    setConversation((previous) => previous + 1);
   }
 
-  async function enviar(mensaje: string, correo: Correo | null, reemplaza?: number) {
-    if (!usuario || ocupada) return;
-    const id = siguienteId.current++;
-    setIntercambios((anteriores) => [...anteriores.filter((anterior) => anterior.id !== reemplaza), { id, mensaje, correo }]);
-    setElegido(null);
-    const terminar = (final: Pick<Intercambio, "respuesta" | "falla">) =>
-      setIntercambios((anteriores) => anteriores.map((anterior) => (anterior.id === id ? { ...anterior, ...final } : anterior)));
+  async function send(message: string, email: Email | null, replaces?: number) {
+    if (!user || busy) return;
+    const id = nextId.current++;
+    setExchanges((previousItems) => [...previousItems.filter((previous) => previous.id !== replaces), { id, message, email }]);
+    setSelected(null);
+    const finish = (final: Pick<Exchange, "response" | "failure">) =>
+      setExchanges((previousItems) => previousItems.map((previous) => (previous.id === id ? { ...previous, ...final } : previous)));
     try {
-      const respuesta = await mandarMensaje(usuario.id, mensaje, correo?.id, conversacionId);
-      setConversacionId(respuesta.conversacion_id);
-      terminar({ respuesta });
+      const response = await sendMessage(user.id, message, email?.id, conversationId);
+      setConversationId(response.conversation_id);
+      finish({ response });
     } catch (error) {
-      const falla: Falla = error instanceof ErrorDeKora ? error.falla : { error: String(error) };
-      if (falla.conversacion_id) setConversacionId(falla.conversacion_id);
-      terminar({ falla });
-      if (falla.sin_conexion) revisarAhora();
+      const failure: Failure = error instanceof KoraError ? error.failure : { error: String(error) };
+      if (failure.conversation_id) setConversationId(failure.conversation_id);
+      finish({ failure });
+      if (failure.offline) checkNow();
     }
   }
 
   // Si antes de fallar se hizo una acción, ese intento se queda en pantalla con su confirmación.
-  const reintentar = ({ id, mensaje, correo, falla }: Intercambio) => enviar(mensaje, correo, falla?.acciones?.length ? undefined : id);
+  const retry = ({ id, message, email, failure }: Exchange) => send(message, email, failure?.actions?.length ? undefined : id);
 
-  function verDetalle(id: number) {
-    setElegido(id);
-    setPanelAbierto(true);
+  function showDetails(id: number) {
+    setSelected(id);
+    setPanelOpen(true);
   }
 
-  const panel = usuario && permisosDelRol && <Panel intercambio={visible} usuario={usuario} permisos={permisosDelRol} />;
+  const panel = user && rolePermissions && <Panel exchange={visible} user={user} permissions={rolePermissions} />;
 
   return (
-    <div className="pantalla">
-      <Encabezado
-        usuarios={usuarios}
-        usuario={usuario}
-        ocupada={ocupada}
-        panelAbierto={panelAbierto}
-        alCambiarUsuario={(id) => {
-          setUsuarioId(id);
-          empezarDeNuevo();
+    <div className="screen">
+      <Header
+        users={users}
+        user={user}
+        busy={busy}
+        panelOpen={panelOpen}
+        onUserChange={(id) => {
+          setUserId(id);
+          restart();
         }}
-        alEmpezarDeNuevo={empezarDeNuevo}
-        alCambiarPanel={() => setPanelAbierto(!panelAbierto)}
+        onRestart={restart}
+        onTogglePanel={() => setPanelOpen(!panelOpen)}
       />
-      {estado !== "lista" && (
-        <p className="aviso-conexion" role="status">
-          {estado === "arrancando"
+      {status !== "ready" && (
+        <p className="connection-notice" role="status">
+          {status === "starting"
             ? "Kora está arrancando. Cargar los modelos puede tardar un par de minutos; esta página se conecta sola."
             : "Kora no responde. Puede estar apagada o reiniciándose; esta página se reconecta sola."}
         </p>
       )}
-      <div className="cuerpo">
+      <div className="content">
         <Chat
-          key={conversacion}
-          usuario={usuario}
-          puedeAdjuntar={permisosDelRol?.acciones.includes("correos") ?? false}
-          intercambios={intercambios}
-          elegido={ancha && panelAbierto ? visible?.id : undefined}
-          conectada={estado === "lista"}
-          ocupada={ocupada}
-          alEnviar={enviar}
-          alReintentar={reintentar}
-          alElegir={setElegido}
-          alVerDetalle={verDetalle}
+          key={conversation}
+          user={user}
+          canAttach={rolePermissions?.actions.includes("emails") ?? false}
+          exchanges={exchanges}
+          selected={wide && panelOpen ? visible?.id : undefined}
+          connected={status === "ready"}
+          busy={busy}
+          onSend={send}
+          onRetry={retry}
+          onSelect={setSelected}
+          onShowDetails={showDetails}
         />
-        {ancha && panelAbierto && (
+        {wide && panelOpen && (
           <aside className="panel" aria-label="Qué pasó por dentro">
             {panel}
           </aside>
         )}
       </div>
-      {!ancha && panelAbierto && (
-        <Dialogo titulo="Qué pasó por dentro" alCerrar={() => setPanelAbierto(false)}>
+      {!wide && panelOpen && (
+        <Dialog title="Qué pasó por dentro" onClose={() => setPanelOpen(false)}>
           {panel}
-        </Dialogo>
+        </Dialog>
       )}
     </div>
   );

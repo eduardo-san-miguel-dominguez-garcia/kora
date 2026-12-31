@@ -1,0 +1,344 @@
+[
+  {
+    "id": "ENV-1001",
+    "customer_id": "CLI-001",
+    "status": "in_transit",
+    "damaged": false,
+    "declared_value_mxn": 650.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 01",
+      "phone": "55 0000 1001",
+      "address": "Avenida Imaginaria 1001, Villa Ficticia"
+    },
+    "registration_date": "2026-12-26",
+    "estimated_date": "2026-12-31",
+    "delivery_date": null,
+    "route_id": null
+  },
+  {
+    "id": "ENV-1002",
+    "customer_id": "CLI-001",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 900.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 02",
+      "phone": "55 0000 1002",
+      "address": "Avenida Imaginaria 1002, Villa Ficticia"
+    },
+    "registration_date": "2026-12-14",
+    "estimated_date": "2026-12-18",
+    "delivery_date": "2026-12-18",
+    "route_id": "RUT-03"
+  },
+  {
+    "id": "ENV-1003",
+    "customer_id": "CLI-001",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 900.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 03",
+      "phone": "55 0000 1003",
+      "address": "Avenida Imaginaria 1003, Villa Ficticia"
+    },
+    "registration_date": "2026-12-14",
+    "estimated_date": "2026-12-18",
+    "delivery_date": "2026-12-18",
+    "route_id": "RUT-03"
+  },
+  {
+    "id": "ENV-1004",
+    "customer_id": "CLI-001",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 1200.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 04",
+      "phone": "55 0000 1004",
+      "address": "Avenida Imaginaria 1004, Villa Ficticia"
+    },
+    "registration_date": "2026-12-14",
+    "estimated_date": "2026-12-18",
+    "delivery_date": "2026-12-18",
+    "route_id": "RUT-03"
+  },
+  {
+    "id": "ENV-1005",
+    "customer_id": "CLI-001",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 1500.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 05",
+      "phone": "55 0000 1005",
+      "address": "Avenida Imaginaria 1005, Villa Ficticia"
+    },
+    "registration_date": "2026-12-15",
+    "estimated_date": "2026-12-19",
+    "delivery_date": "2026-12-19",
+    "route_id": "RUT-04"
+  },
+  {
+    "id": "ENV-1006",
+    "customer_id": "CLI-001",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 1500.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 06",
+      "phone": "55 0000 1006",
+      "address": "Avenida Imaginaria 1006, Villa Ficticia"
+    },
+    "registration_date": "2026-12-15",
+    "estimated_date": "2026-12-19",
+    "delivery_date": "2026-12-19",
+    "route_id": "RUT-04"
+  },
+  {
+    "id": "ENV-1007",
+    "customer_id": "CLI-001",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 6000.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 07",
+      "phone": "55 0000 1007",
+      "address": "Avenida Imaginaria 1007, Villa Ficticia"
+    },
+    "registration_date": "2026-12-15",
+    "estimated_date": "2026-12-19",
+    "delivery_date": "2026-12-19",
+    "route_id": "RUT-04"
+  },
+  {
+    "id": "ENV-1008",
+    "customer_id": "CLI-002",
+    "status": "out_for_delivery",
+    "damaged": false,
+    "declared_value_mxn": 700.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 08",
+      "phone": "55 0000 1008",
+      "address": "Avenida Imaginaria 1008, Villa Ficticia"
+    },
+    "registration_date": "2026-12-25",
+    "estimated_date": "2026-12-29",
+    "delivery_date": null,
+    "route_id": "RUT-01"
+  },
+  {
+    "id": "ENV-1009",
+    "customer_id": "CLI-002",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 600.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 09",
+      "phone": "55 0000 1009",
+      "address": "Avenida Imaginaria 1009, Villa Ficticia"
+    },
+    "registration_date": "2026-12-14",
+    "estimated_date": "2026-12-18",
+    "delivery_date": "2026-12-18",
+    "route_id": "RUT-03"
+  },
+  {
+    "id": "ENV-1010",
+    "customer_id": "CLI-002",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 950.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 10",
+      "phone": "55 0000 1010",
+      "address": "Avenida Imaginaria 1010, Villa Ficticia"
+    },
+    "registration_date": "2026-12-15",
+    "estimated_date": "2026-12-19",
+    "delivery_date": "2026-12-19",
+    "route_id": "RUT-04"
+  },
+  {
+    "id": "ENV-1011",
+    "customer_id": "CLI-003",
+    "status": "registered",
+    "damaged": false,
+    "declared_value_mxn": 450.0,
+    "origin": "Villa Ficticia",
+    "destination": "Ciudad Ejemplo",
+    "recipient": {
+      "name": "Carla Ficticia",
+      "phone": "55 0000 0003",
+      "address": "Calle Inventada 3, Ciudad Ejemplo"
+    },
+    "registration_date": "2026-12-28",
+    "estimated_date": "2027-01-04",
+    "delivery_date": null,
+    "route_id": null
+  },
+  {
+    "id": "ENV-1012",
+    "customer_id": "CLI-003",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 900.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 12",
+      "phone": "55 0000 1012",
+      "address": "Avenida Imaginaria 1012, Villa Ficticia"
+    },
+    "registration_date": "2026-12-14",
+    "estimated_date": "2026-12-18",
+    "delivery_date": "2026-12-18",
+    "route_id": "RUT-03"
+  },
+  {
+    "id": "ENV-1013",
+    "customer_id": "CLI-003",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 1800.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 13",
+      "phone": "55 0000 1013",
+      "address": "Avenida Imaginaria 1013, Villa Ficticia"
+    },
+    "registration_date": "2026-12-14",
+    "estimated_date": "2026-12-18",
+    "delivery_date": "2026-12-18",
+    "route_id": "RUT-03"
+  },
+  {
+    "id": "ENV-1014",
+    "customer_id": "CLI-003",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 600.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 14",
+      "phone": "55 0000 1014",
+      "address": "Avenida Imaginaria 1014, Villa Ficticia"
+    },
+    "registration_date": "2026-12-15",
+    "estimated_date": "2026-12-19",
+    "delivery_date": "2026-12-19",
+    "route_id": "RUT-04"
+  },
+  {
+    "id": "ENV-1015",
+    "customer_id": "CLI-003",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 1100.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 15",
+      "phone": "55 0000 1015",
+      "address": "Avenida Imaginaria 1015, Villa Ficticia"
+    },
+    "registration_date": "2026-12-15",
+    "estimated_date": "2026-12-19",
+    "delivery_date": "2026-12-19",
+    "route_id": "RUT-04"
+  },
+  {
+    "id": "ENV-1016",
+    "customer_id": "CLI-003",
+    "status": "out_for_delivery",
+    "damaged": false,
+    "declared_value_mxn": 550.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 16",
+      "phone": "55 0000 1016",
+      "address": "Avenida Imaginaria 1016, Villa Ficticia"
+    },
+    "registration_date": "2026-12-25",
+    "estimated_date": "2026-12-29",
+    "delivery_date": null,
+    "route_id": "RUT-02"
+  },
+  {
+    "id": "ENV-1017",
+    "customer_id": "CLI-002",
+    "status": "delivered",
+    "damaged": false,
+    "declared_value_mxn": 800.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 17",
+      "phone": "55 0000 1017",
+      "address": "Avenida Imaginaria 1017, Villa Ficticia"
+    },
+    "registration_date": "2026-12-14",
+    "estimated_date": "2026-12-18",
+    "delivery_date": "2026-12-18",
+    "route_id": "RUT-03"
+  },
+  {
+    "id": "ENV-1018",
+    "customer_id": "CLI-002",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 400.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 18",
+      "phone": "55 0000 1018",
+      "address": "Avenida Imaginaria 1018, Villa Ficticia"
+    },
+    "registration_date": "2026-12-15",
+    "estimated_date": "2026-12-19",
+    "delivery_date": "2026-12-19",
+    "route_id": "RUT-04"
+  },
+  {
+    "id": "ENV-1019",
+    "customer_id": "CLI-003",
+    "status": "delivered",
+    "damaged": true,
+    "declared_value_mxn": 1000.0,
+    "origin": "Ciudad Ejemplo",
+    "destination": "Villa Ficticia",
+    "recipient": {
+      "name": "Destinatario Ficticio 19",
+      "phone": "55 0000 1019",
+      "address": "Avenida Imaginaria 1019, Villa Ficticia"
+    },
+    "registration_date": "2026-12-14",
+    "estimated_date": "2026-12-18",
+    "delivery_date": "2026-12-18",
+    "route_id": "RUT-03"
+  }
+]

@@ -18,28 +18,28 @@
       "cache": false,
       "persistent": true
     },
-    "db:crear": {
+    "db:create": {
       "cache": false
     },
-    "db:reiniciar": {
+    "db:reset": {
       "cache": false
     },
-    "docs:cargar": {
+    "docs:load": {
       "cache": false
     },
-    "docs:probar": {
+    "docs:test": {
       "cache": false
     },
-    "herramientas:probar": {
+    "tools:test": {
       "cache": false
     },
-    "agente:probar": {
+    "agent:test": {
       "cache": false
     },
-    "guardrails:probar": {
+    "guardrails:test": {
       "cache": false
     },
-    "carga:probar": {
+    "load:test": {
       "cache": false
     },
     "evals": {

@@ -1,0 +1,30 @@
+{
+  "name": "@kora/database",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./connection": "./connection.ts",
+    "./emails": "./emails.ts",
+    "./evals": "./evals.ts",
+    "./use-evals-database": "./use-evals-database.ts",
+    "./users": "./users.ts",
+    "./vectors": "./vectors.ts"
+  },
+  "scripts": {
+    "db:create": "node create-tables.ts",
+    "db:reset": "node reset.ts",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "@kora/common": "workspace:*",
+    "@kora/permissions": "workspace:*",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}

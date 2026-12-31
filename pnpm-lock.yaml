@@ -170,17 +170,17 @@ importers:
         specifier: 2.11.18
         version: 2.11.18
 
-  apps/agente:
+  apps/agent:
     dependencies:
-      '@kora/base-de-datos':
+      '@kora/common':
         specifier: workspace:*
-        version: link:../../packages/base-de-datos
-      '@kora/comun':
+        version: link:../../packages/common
+      '@kora/database':
         specifier: workspace:*
-        version: link:../../packages/comun
-      '@kora/permisos':
+        version: link:../../packages/database
+      '@kora/permissions':
         specifier: workspace:*
-        version: link:../../packages/permisos
+        version: link:../../packages/permissions
       '@modelcontextprotocol/client':
         specifier: ^2.6.0
         version: 2.6.0
@@ -204,17 +204,17 @@ importers:
         specifier: ^7.1.2
         version: 7.1.2
 
-  apps/herramientas:
+  apps/tools:
     dependencies:
-      '@kora/base-de-datos':
+      '@kora/common':
         specifier: workspace:*
-        version: link:../../packages/base-de-datos
-      '@kora/comun':
+        version: link:../../packages/common
+      '@kora/database':
         specifier: workspace:*
-        version: link:../../packages/comun
-      '@kora/permisos':
+        version: link:../../packages/database
+      '@kora/permissions':
         specifier: workspace:*
-        version: link:../../packages/permisos
+        version: link:../../packages/permissions
       '@modelcontextprotocol/client':
         specifier: ^2.6.0
         version: 2.6.0
@@ -253,9 +253,9 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0(@types/react@19.3.4)(react@19.3.1)
     devDependencies:
-      '@kora/permisos':
+      '@kora/permissions':
         specifier: workspace:*
-        version: link:../../packages/permisos
+        version: link:../../packages/permissions
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -275,14 +275,27 @@ importers:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@26.6.12)(yaml@2.9.1)
 
-  packages/base-de-datos:
+  packages/common:
     dependencies:
-      '@kora/comun':
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
+
+  packages/database:
+    dependencies:
+      '@kora/common':
         specifier: workspace:*
-        version: link:../comun
-      '@kora/permisos':
+        version: link:../common
+      '@kora/permissions':
         specifier: workspace:*
-        version: link:../permisos
+        version: link:../permissions
       pg:
         specifier: ^8.23.1
         version: 8.23.1
@@ -300,20 +313,7 @@ importers:
         specifier: ^7.1.2
         version: 7.1.2
 
-  packages/comun:
-    dependencies:
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
-    devDependencies:
-      '@types/node':
-        specifier: ^26.6.12
-        version: 26.6.12
-      typescript:
-        specifier: ^7.1.2
-        version: 7.1.2
-
-  packages/permisos:
+  packages/permissions:
     devDependencies:
       '@types/node':
         specifier: ^26.6.12

@@ -1,0 +1,5 @@
+[
+  {"id": "CLI-001", "name": "Ana Ejemplo", "email": "ana.cliente@example.com", "phone": "55 0000 0001", "address": "Calle Inventada 1, Ciudad Ejemplo"},
+  {"id": "CLI-002", "name": "Beto Muestra", "email": "beto.cliente@example.com", "phone": "55 0000 0002", "address": "Calle Inventada 2, Ciudad Ejemplo"},
+  {"id": "CLI-003", "name": "Carla Ficticia", "email": "carla.cliente@example.com", "phone": "55 0000 0003", "address": "Calle Inventada 3, Ciudad Ejemplo"}
+]

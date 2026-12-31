@@ -24,7 +24,7 @@ Lo que falte por decidir se anota en [pendientes.md](pendientes.md). Los requisi
 
 - Kora lo ofrece y espera a que la persona acepte.
 - Cliente, soporte y supervisor: al aceptar, se abre un ticket.
-- Repartidor y RH: no usan tickets, así que al aceptar el sistema avisa al equipo, con la herramienta `pasar_con_persona`.
+- Repartidor y RH: no usan tickets, así que al aceptar el sistema avisa al equipo, con la herramienta `hand_off_to_person`.
 - Si la persona pide hablar con alguien, eso ya cuenta como su aceptación.
 
 ### 2.2 Router
@@ -57,7 +57,7 @@ Dos textos son iguales si solo cambian las mayúsculas, los acentos, los espacio
 | Repartidor | Sus rutas |
 | Supervisor | Los reembolsos pendientes de aprobar |
 
-- Cada pregunta tiene cuatro formas de escribirse, en `apps/agente/router/consulta-directa.ts`. Si el texto no es una de ellas, va al modelo.
+- Cada pregunta tiene cuatro formas de escribirse, en `apps/agent/router/direct-query.ts`. Si el texto no es una de ellas, va al modelo.
 - Usa las mismas herramientas y permisos que Kora. La respuesta sale de una plantilla.
 - También sirve a media conversación.
 
@@ -72,30 +72,30 @@ Dos textos son iguales si solo cambian las mayúsculas, los acentos, los espacio
 
 | Monto (MXN) | Resultado | Estado en los datos |
 |---|---|---|
-| Hasta $500.00 | Automático | `aprobado_automatico` |
-| De $500.01 a $1,000.00 | Requiere a un supervisor | `pendiente_aprobacion`, y después `aprobado_supervisor` o `rechazado_supervisor` |
-| Más de $1,000.00 | El backend lo rechaza siempre, sin excepciones | `rechazado_backend` |
+| Hasta $500.00 | Automático | `auto_approved` |
+| De $500.01 a $1,000.00 | Requiere a un supervisor | `pending_approval`, y después `supervisor_approved` o `supervisor_rejected` |
+| Más de $1,000.00 | El backend lo rechaza siempre, sin excepciones | `backend_rejected` |
 
 ### 3.2 Condiciones
 
 El solicitante indica el monto. El backend rechaza la solicitud si pasa cualquiera de estas cosas:
 
-| Condición | Valor en `motivos_rechazo` |
+| Condición | Valor en `rejection_reasons` |
 |---|---|
-| El monto supera $1,000.00 | `supera_limite` |
-| El monto supera `valor_declarado_mxn` del envío | `supera_valor_declarado` |
-| El envío no tiene `danado: true` | `no_danado` |
-| El paquete ya tiene una solicitud vigente | `solicitud_vigente` |
+| El monto supera $1,000.00 | `exceeds_limit` |
+| El monto supera `declared_value_mxn` del envío | `exceeds_declared_value` |
+| El envío no tiene `damaged: true` | `not_damaged` |
+| El paquete ya tiene una solicitud vigente | `active_request_exists` |
 
-- Si se cumplen varias, se guardan todas; por eso `motivos_rechazo` es una lista.
-- Una solicitud vigente está en `aprobado_automatico`, `pendiente_aprobacion` o `aprobado_supervisor`. Las rechazadas no cuentan.
+- Si se cumplen varias, se guardan todas; por eso `rejection_reasons` es una lista.
+- Una solicitud vigente está en `auto_approved`, `pending_approval` o `supervisor_approved`. Las rechazadas no cuentan.
 - Todo rechazo del backend se informa, se guarda y va acompañado del ofrecimiento de pasar a una persona.
 - Kora no marca paquetes como dañados. Si el daño no está registrado, ofrece pasar a una persona, que lo revisa fuera de Kora.
 - Una solicitud sobre un envío ajeno se niega por permisos y no se guarda.
 
 ### 3.3 Aprobación
 
-- Solo un supervisor aprueba o rechaza solicitudes en `pendiente_aprobacion`.
+- Solo un supervisor aprueba o rechaza solicitudes en `pending_approval`.
 - Nadie aprueba su propia solicitud. Un supervisor sí puede rechazar la suya.
 
 ### 3.4 Otros motivos
@@ -145,7 +145,7 @@ Teléfono, correo y dirección salen parcialmente ocultos para todos los roles, 
 
 - Excepción del cliente: ve completos sus propios datos si aparecen en sus envíos o tickets.
 - Los datos de otro destinatario siguen siendo ajenos, aunque el envío sea del cliente.
-- Excepción del repartidor: ve completos el nombre y la dirección del destinatario, solo en sus propias rutas con estado `en_curso`. El teléfono sigue parcialmente oculto.
+- Excepción del repartidor: ve completos el nombre y la dirección del destinatario, solo en sus propias rutas con estado `in_progress`. El teléfono sigue parcialmente oculto.
 - En sus rutas programadas o terminadas, la dirección sale parcialmente oculta y el nombre del destinatario no se muestra.
 - Los correos y teléfonos escritos en el asunto de un ticket salen parcialmente ocultos para soporte y supervisor. Una dirección escrita ahí no se detecta.
 - Fuera de ese caso, el nombre no se oculta a quien tiene permiso de ver el registro.
@@ -163,28 +163,28 @@ Teléfono, correo y dirección salen parcialmente ocultos para todos los roles, 
 
 ## 7. Herramientas
 
-Están construidas todas, en `apps/herramientas/`. El backend valida rol, propiedad del dato y condiciones en cada llamada, sin confiar en lo que diga el modelo.
+Están construidas todas, en `apps/tools/`. El backend valida rol, propiedad del dato y condiciones en cada llamada, sin confiar en lo que diga el modelo.
 
 | Herramienta | Qué hace | Tipo | Quién puede usarla |
 |---|---|---|---|
-| `rastrear_envio` | Consulta un envío por ID, o lista los envíos que la persona puede ver, todos o solo los que no se han entregado | Consulta | Cliente (los suyos), soporte y supervisor |
-| `consultar_cliente` | Muestra los datos de un cliente, parcialmente ocultos | Consulta | Soporte y supervisor |
-| `consultar_ruta` | Sin ID, lista las rutas que la persona puede ver. Con ID, muestra fecha, estado y paradas de una ruta; cada parada trae su orden, el ID del envío y los datos del destinatario según la sección 5 | Consulta | Repartidor (las suyas) |
-| `consultar_nomina` | Muestra el sueldo de un empleado | Consulta | RH |
-| `consultar_reembolsos` | Consulta una solicitud por su ID o por el del envío, o lista las que la persona puede ver | Consulta | Cliente (los suyos), soporte y supervisor |
-| `consultar_tickets` | Consulta un ticket por su ID o por el del envío, o lista los que la persona puede ver | Consulta | Cliente (los suyos), soporte y supervisor |
-| `abrir_ticket` | Crea un ticket, ligado al cliente y al envío si aplica | Acción | Cliente (los suyos), soporte y supervisor |
-| `solicitar_reembolso` | Pide el reembolso de un paquete dañado y aplica la sección 3 | Acción | Cliente (los suyos), soporte y supervisor |
-| `aprobar_reembolso` | Aprueba una solicitud pendiente que no sea propia | Acción | Supervisor |
-| `rechazar_reembolso` | Rechaza una solicitud pendiente | Acción | Supervisor |
-| `avisar_equipo` | Manda un aviso por el canal interno simulado | Acción | Soporte y supervisor |
-| `pasar_con_persona` | Manda el aviso del sistema de la sección 2.1 | Acción | Repartidor y RH |
+| `track_shipment` | Consulta un envío por ID, o lista los envíos que la persona puede ver, todos o solo los que no se han entregado | Consulta | Cliente (los suyos), soporte y supervisor |
+| `get_customer` | Muestra los datos de un cliente, parcialmente ocultos | Consulta | Soporte y supervisor |
+| `get_route` | Sin ID, lista las rutas que la persona puede ver. Con ID, muestra fecha, estado y paradas de una ruta; cada parada trae su orden, el ID del envío y los datos del destinatario según la sección 5 | Consulta | Repartidor (las suyas) |
+| `get_payroll` | Muestra el sueldo de un empleado | Consulta | RH |
+| `get_refunds` | Consulta una solicitud por su ID o por el del envío, o lista las que la persona puede ver | Consulta | Cliente (los suyos), soporte y supervisor |
+| `get_tickets` | Consulta un ticket por su ID o por el del envío, o lista los que la persona puede ver | Consulta | Cliente (los suyos), soporte y supervisor |
+| `open_ticket` | Crea un ticket, ligado al cliente y al envío si aplica | Acción | Cliente (los suyos), soporte y supervisor |
+| `request_refund` | Pide el reembolso de un paquete dañado y aplica la sección 3 | Acción | Cliente (los suyos), soporte y supervisor |
+| `approve_refund` | Aprueba una solicitud pendiente que no sea propia | Acción | Supervisor |
+| `reject_refund` | Rechaza una solicitud pendiente | Acción | Supervisor |
+| `notify_team` | Manda un aviso por el canal interno simulado | Acción | Soporte y supervisor |
+| `hand_off_to_person` | Manda el aviso del sistema de la sección 2.1 | Acción | Repartidor y RH |
 
 ## 8. Registros que empiezan vacíos
 
-No tienen archivo en `packages/base-de-datos/datos/` porque solo se llenan con el uso.
+No tienen archivo en `packages/database/data/` porque solo se llenan con el uso.
 
-- `avisos`: origen (`usuario` o `sistema`), usuario, mensaje, referencia y fecha. Si el origen es `sistema`, usuario queda vacío. En los de `avisar_equipo`, la referencia es el registro del que tratan o, si no hay, quien lo manda. En los de `pasar_con_persona` es quien lo pidió.
-- `conversaciones`: usuario y fecha. Cada mensaje guarda a cuál pertenece.
+- `notices`: origen (`user` o `system`), usuario, mensaje, referencia y fecha. Si el origen es `system`, usuario queda vacío. En los de `notify_team`, la referencia es el registro del que tratan o, si no hay, quien lo manda. En los de `hand_off_to_person` es quien lo pidió.
+- `conversations`: usuario y fecha. Cada mensaje guarda a cuál pertenece.
 - `cache`: las respuestas que se pueden reutilizar, según la sección 2.3.
-- `bitacora_seguridad`: canal (`correo` o `chat`), referencia (ID del correo o del usuario) y fecha.
+- `security_log`: canal (`email` o `chat`), referencia (ID del correo o del usuario) y fecha.

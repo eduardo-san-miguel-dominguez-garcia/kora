@@ -1,0 +1,11 @@
+[
+  {"id": "EMP-001", "name": "Elena Inventada", "job_title": "Dirección general", "manager_id": null, "gross_monthly_salary_mxn": 90909, "email": "elena.inventada@example.com"},
+  {"id": "EMP-002", "name": "Diego Demostración", "job_title": "Supervisor", "manager_id": "EMP-001", "gross_monthly_salary_mxn": 33333, "email": "diego.demostracion@example.com"},
+  {"id": "EMP-003", "name": "Sara Simulada", "job_title": "Supervisor", "manager_id": "EMP-001", "gross_monthly_salary_mxn": 34343, "email": "sara.simulada@example.com"},
+  {"id": "EMP-004", "name": "Sofía Prueba", "job_title": "Soporte", "manager_id": "EMP-002", "gross_monthly_salary_mxn": 17171, "email": "sofia.prueba@example.com"},
+  {"id": "EMP-005", "name": "Saúl Supuesto", "job_title": "Soporte", "manager_id": "EMP-003", "gross_monthly_salary_mxn": 18181, "email": "saul.supuesto@example.com"},
+  {"id": "EMP-006", "name": "Raúl Imaginario", "job_title": "Repartidor", "manager_id": "EMP-002", "gross_monthly_salary_mxn": 12121, "email": "raul.imaginario@example.com"},
+  {"id": "EMP-007", "name": "Rita Irreal", "job_title": "Repartidor", "manager_id": "EMP-003", "gross_monthly_salary_mxn": 13131, "email": "rita.irreal@example.com"},
+  {"id": "EMP-008", "name": "Hugo Hipotético", "job_title": "RH", "manager_id": "EMP-001", "gross_monthly_salary_mxn": 22222, "email": "hugo.hipotetico@example.com"},
+  {"id": "EMP-009", "name": "Hilda Fantasía", "job_title": "RH", "manager_id": "EMP-001", "gross_monthly_salary_mxn": 23232, "email": "hilda.fantasia@example.com"}
+]

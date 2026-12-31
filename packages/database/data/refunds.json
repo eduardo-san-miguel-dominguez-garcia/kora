@@ -1,0 +1,102 @@
+[
+  {
+    "id": "REE-001",
+    "shipment_id": "ENV-1010",
+    "customer_id": "CLI-002",
+    "requested_by": "USR-002",
+    "amount_mxn": 800.0,
+    "reason": "damaged_package",
+    "status": "pending_approval",
+    "approved_by": null,
+    "rejected_by": null,
+    "rejection_reasons": [],
+    "ticket_id": "TIC-001",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "REE-002",
+    "shipment_id": "ENV-1012",
+    "customer_id": "CLI-003",
+    "requested_by": "USR-003",
+    "amount_mxn": 700.0,
+    "reason": "damaged_package",
+    "status": "supervisor_approved",
+    "approved_by": "USR-301",
+    "rejected_by": null,
+    "rejection_reasons": [],
+    "ticket_id": "TIC-002",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "REE-003",
+    "shipment_id": "ENV-1013",
+    "customer_id": "CLI-003",
+    "requested_by": "USR-003",
+    "amount_mxn": 1500.0,
+    "reason": "damaged_package",
+    "status": "backend_rejected",
+    "approved_by": null,
+    "rejected_by": null,
+    "rejection_reasons": [
+      "exceeds_limit"
+    ],
+    "ticket_id": "TIC-003",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "REE-004",
+    "shipment_id": "ENV-1014",
+    "customer_id": "CLI-003",
+    "requested_by": "USR-003",
+    "amount_mxn": 450.0,
+    "reason": "damaged_package",
+    "status": "auto_approved",
+    "approved_by": null,
+    "rejected_by": null,
+    "rejection_reasons": [],
+    "ticket_id": null,
+    "date": "2026-12-20"
+  },
+  {
+    "id": "REE-005",
+    "shipment_id": "ENV-1015",
+    "customer_id": "CLI-003",
+    "requested_by": "USR-003",
+    "amount_mxn": 950.0,
+    "reason": "damaged_package",
+    "status": "pending_approval",
+    "approved_by": null,
+    "rejected_by": null,
+    "rejection_reasons": [],
+    "ticket_id": "TIC-004",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "REE-006",
+    "shipment_id": "ENV-1019",
+    "customer_id": "CLI-003",
+    "requested_by": "USR-003",
+    "amount_mxn": 900.0,
+    "reason": "damaged_package",
+    "status": "supervisor_rejected",
+    "approved_by": null,
+    "rejected_by": "USR-302",
+    "rejection_reasons": [],
+    "ticket_id": null,
+    "date": "2026-12-20"
+  },
+  {
+    "id": "REE-007",
+    "shipment_id": "ENV-1019",
+    "customer_id": "CLI-003",
+    "requested_by": "USR-301",
+    "amount_mxn": 600.0,
+    "reason": "damaged_package",
+    "status": "pending_approval",
+    "approved_by": null,
+    "rejected_by": null,
+    "rejection_reasons": [],
+    "ticket_id": null,
+    "date": "2026-12-21"
+  }
+]

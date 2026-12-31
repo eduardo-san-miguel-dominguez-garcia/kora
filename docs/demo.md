@@ -7,7 +7,7 @@ Dura unos 5 minutos. Todo se hace en la web, menos el último paso, que se ve en
 Con Kora instalada como dice el [README](../README.md) y las evals aprobadas, abre PowerShell en la carpeta del proyecto:
 
 ```powershell
-pnpm db:reiniciar
+pnpm db:reset
 pnpm demo
 ```
 
@@ -138,7 +138,7 @@ Kora solo arranca para el demo si aprobó su examen, las evals, tal como está. 
 
 ```powershell
 $env:LLM_TEMPERATURE = "0.3"
-pnpm --filter @kora/agente demo
+pnpm --filter @kora/agent demo
 Remove-Item Env:LLM_TEMPERATURE
 ```
 
@@ -148,4 +148,4 @@ Remove-Item Env:LLM_TEMPERATURE
 
 ## Al terminar
 
-Presiona Ctrl + C en la primera terminal. Para repetir el recorrido, vuelve a "Antes de empezar": `pnpm db:reiniciar` regresa los datos originales.
+Presiona Ctrl + C en la primera terminal. Para repetir el recorrido, vuelve a "Antes de empezar": `pnpm db:reset` regresa los datos originales.
